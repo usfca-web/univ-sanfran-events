@@ -190,6 +190,7 @@ display:
                 collapsible: false
                 collapsible_label: 'Sort options'
                 is_secondary: false
+                no_reset: false
             filter:
               name:
                 plugin_id: default
@@ -199,6 +200,7 @@ display:
                   collapsible_disable_automatic_open: false
                   is_secondary: false
                   hide_label: false
+                  no_reset: false
               field_media_category_target_id:
                 plugin_id: default
                 advanced:
@@ -210,6 +212,7 @@ display:
                   collapsible_disable_automatic_open: false
                   is_secondary: false
                   hide_label: false
+                  no_reset: false
               field_media_category_2_target_id:
                 plugin_id: default
                 advanced:
@@ -221,6 +224,7 @@ display:
                   collapsible_disable_automatic_open: false
                   is_secondary: false
                   hide_label: false
+                  no_reset: false
               field_media_category_3_target_id:
                 plugin_id: default
                 advanced:
@@ -232,6 +236,7 @@ display:
                   collapsible_disable_automatic_open: false
                   is_secondary: false
                   hide_label: false
+                  no_reset: false
       access:
         type: perm
         options:
