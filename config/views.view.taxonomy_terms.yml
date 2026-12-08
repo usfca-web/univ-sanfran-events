@@ -269,6 +269,7 @@ display:
                   collapsible_disable_automatic_open: false
                   is_secondary: false
                   hide_label: false
+                  no_reset: false
       access:
         type: perm
         options:

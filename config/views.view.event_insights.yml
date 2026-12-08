@@ -607,7 +607,7 @@ display:
                   is_secondary: false
                   hide_label: false
                   field_classes: ''
-                  sort_options_unsupported: ''
+                  no_reset: false
               field_date_value_1:
                 plugin_id: default
                 advanced:
@@ -617,7 +617,7 @@ display:
                   is_secondary: false
                   hide_label: false
                   field_classes: ''
-                  sort_options_unsupported: ''
+                  no_reset: false
       access:
         type: role
         options:
