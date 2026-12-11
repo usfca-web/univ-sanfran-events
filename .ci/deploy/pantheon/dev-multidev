@@ -24,23 +24,34 @@ else
   terminus -n build:env:push "$TERMINUS_SITE.dev" --yes
 fi
 
-# # Update the Drupal database
-# terminus -n drush "$TERMINUS_SITE.$TERMINUS_ENV" -- updatedb -y
-
-# # If exported configuration is available, then import it.
-# if [ -f "config/system.site.yml" ] ; then
-#   terminus -n drush "$TERMINUS_SITE.$TERMINUS_ENV" -- config-import --yes
-# fi
-
-# If exported configuration is available, then import it first.
-if [ -f "config/system.site.yml" ] ; then
-  echo "Importing configuration before database updates..."
-  terminus -n drush "$TERMINUS_SITE.$TERMINUS_ENV" -- config-import --yes
+# Run the Drupal 11 schema updates before importing configuration that depends
+# on modules installed by those updates (including Text With Summary).
+target="$TERMINUS_SITE.$TERMINUS_ENV"
+if ! terminus -n drush "$target" -- php:eval '
+  if (!str_starts_with(\Drupal::VERSION, "11.")) {
+    return;
+  }
+  $config = \Drupal::service("config.storage");
+  $extensions = $config->read("core.extension") ?: [];
+  $legacy = array_intersect(["tour", "ckeditor", "color", "upgrade_status"], array_keys($extensions["module"] ?? []));
+  if (isset($extensions["theme"]["seven"])) {
+    $legacy[] = "seven";
+  }
+  if ($config->listAll("tour.tour.") || $config->listAll("core.entity_view_mode.tour.")) {
+    $legacy[] = "Tour configuration";
+  }
+  if ($legacy) {
+    throw new \RuntimeException("Drupal 10 preparation is required: " . implode(", ", $legacy));
+  }
+'; then
+  echo "Could not verify the database is ready for Drupal 11. For a Drupal 10 database, run .ci/deploy/pantheon/prepare-drupal11 under Drupal 10 before retrying." >&2
+  exit 1
 fi
+terminus -n drush "$target" -- updatedb -y
 
-# Now update the Drupal database
-echo "Running database updates..."
-terminus -n drush "$TERMINUS_SITE.$TERMINUS_ENV" -- updatedb -y
+if [ -f "config/system.site.yml" ]; then
+  terminus -n drush "$target" -- config-import --yes
+fi
 
 # Clear Drupal cache
 terminus -n drush "$TERMINUS_SITE.$TERMINUS_ENV" -- cr
