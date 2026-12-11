@@ -1,5 +1,9 @@
 _core:
   default_config_hash: c8aZhkIY8zHUo0_UOll4vVs_l48dHL_gBqbvfuAM0Rs
+favicon:
+  mimetype: image/vnd.microsoft.icon
+  path: themes/custom/usf_events/images/gin-favicon.ico
+  use_default: false
 logo:
   use_default: true
 third_party_settings:
