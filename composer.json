@@ -39,6 +39,7 @@
         "drupal/feeds_ex": "^1.0@beta",
         "drupal/feeds_tamper": "^2.0@RC",
         "drupal/field_permissions": "^1.2",
+        "drupal/gin": "^5.0",
         "drupal/jquery_ui": "^1.8",
         "drupal/jquery_ui_datepicker": "^2.1.1",
         "drupal/jquery_ui_slider": "^2.1",
