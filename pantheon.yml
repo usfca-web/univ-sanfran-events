@@ -4,12 +4,12 @@ api_version: 1
 
 # PHP Version:
 # https://pantheon.io/docs/pantheon-yml#php-version
-# Set site's PHP version to 8.1
+# Set site's PHP version to 8.3
 php_version: 8.3
 
 # Drush Version
 # https://pantheon.io/docs/pantheon-yml/#drush-version
-drush_version: 9
+drush_version: 10
 
 # Protected Web Paths
 # https://pantheon.io/docs/pantheon-yml#protected-web-paths
@@ -24,7 +24,7 @@ web_docroot: true
 # Database version
 # https://pantheon.io/docs/pantheon-yml#specify-a-version-of-mariadb
 database:
-  version: 10.3
+  version: 10.6
 
 # Quicksilver Platform Integration Hooks
 # https://pantheon.io/docs/pantheon-yml#quicksilver

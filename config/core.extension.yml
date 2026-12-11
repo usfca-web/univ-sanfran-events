@@ -37,6 +37,7 @@ module:
   entity_reference_revisions: 0
   feed_title_lock: 0
   feeds: 0
+  feeds_dependency: 0
   feeds_ex: 0
   feeds_tamper: 0
   field: 0
@@ -75,19 +76,22 @@ module:
   scheduler: 0
   scroll_fix: 0
   search: 0
+  search_help: 0
+  search_node: 0
+  search_user: 0
   serialization: 0
   shortcut: 0
   system: 0
   tamper: 0
   taxonomy: 0
   text: 0
+  text_with_summary: 0
   token: 0
   toolbar: 0
   twig_tweak: 0
   typed_data: 0
   ultimate_cron: 0
   update: 0
-  upgrade_status: 0
   user: 0
   usf_ems_proxy: 0
   views_bulk_edit: 0
