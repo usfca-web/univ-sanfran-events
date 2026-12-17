@@ -85,5 +85,3 @@ EOF
 
 # Run the Behat tests
 ./vendor/bin/behat --config=/tmp/behat.runtime.yml --strict --colors
-
-

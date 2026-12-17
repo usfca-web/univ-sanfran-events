@@ -1,15 +1,15 @@
-uuid: 2d6eb854-59e0-4e32-8583-7a37bb8068bb
+uuid: cb8bfeed-a69d-46a0-88d0-cfd0b7317b62
 langcode: en
 status: true
 dependencies:
   module:
     - help
   theme:
-    - seven
+    - gin
 _core:
-  default_config_hash: bYvyEzJ7UcmjXZAYLxb4Qb_J77K9bPbk4ealdap31FY
-id: seven_help
-theme: seven
+  default_config_hash: 8nOAry2oKqJOr0zbrlJ3sZHDFJLIO6j-0vT0K_TYca4
+id: gin_help
+theme: gin
 region: help
 weight: 0
 provider: null
