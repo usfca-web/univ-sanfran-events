@@ -1,15 +1,15 @@
-uuid: cb8bfeed-a69d-46a0-88d0-cfd0b7317b62
+uuid: c672ae98-b107-4568-95c9-3bd684608379
 langcode: en
 status: true
 dependencies:
   module:
     - help
   theme:
-    - gin
+    - claro
 _core:
-  default_config_hash: 8nOAry2oKqJOr0zbrlJ3sZHDFJLIO6j-0vT0K_TYca4
-id: gin_help
-theme: gin
+  default_config_hash: jccFSSVqV0WCDb6NtML1VWAWTtDbZ-zn5YgTRMgMrIM
+id: claro_help
+theme: claro
 region: help
 weight: 0
 provider: null
