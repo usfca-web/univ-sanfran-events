@@ -1,15 +1,15 @@
-uuid: ec8ef5df-1164-4d6e-afcc-b31482a6367c
+uuid: fb0d0e3a-f94a-4aa2-a365-66d92c9960cd
 langcode: en
 status: true
 dependencies:
   module:
     - system
   theme:
-    - seven
+    - default_admin
 _core:
-  default_config_hash: bZvFlENVti4PpqT6kqoC86B5_lXp6aE-d4nrvLMU4CY
-id: seven_messages
-theme: seven
+  default_config_hash: '-8PL5mB7TwwrfyG9iaRNdXu5NdHT6M2jsbl4DFI3J0w'
+id: default_admin_messages
+theme: default_admin
 region: highlighted
 weight: 0
 provider: null

@@ -8,3 +8,6 @@ ignored_config_entities:
   - key.key.ems_proxy_secret
   - 'system.menu.*'
   - system.site
+  - '~block.block.gin_*'
+  - '~block.block.claro_*'
+  - '~block.block.default_admin_*'

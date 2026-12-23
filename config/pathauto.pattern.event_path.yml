@@ -2,17 +2,18 @@ uuid: 19bc4709-0e76-4901-a998-6b50c4ff8e3a
 langcode: en
 status: true
 dependencies:
+  config:
+    - node.type.event
   module:
     - node
 id: event_path
 label: 'Event Path'
 type: 'canonical_entities:node'
-pattern: 'event/[node:title]/[node:field_guid]'
+pattern: '/event/[node:title]/[node:field_guid]'
 selection_criteria:
   6729a230-3ce7-4d2c-8921-efc533cee172:
     id: 'entity_bundle:node'
     negate: false
-    uuid: 6729a230-3ce7-4d2c-8921-efc533cee172
     context_mapping:
       node: node
     bundles:

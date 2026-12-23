@@ -1,13 +1,13 @@
-uuid: 8eb4cd1d-9474-4d9e-80f9-e57e20ad61d8
+uuid: 56c62630-ae3c-445a-8509-b3f999845583
 langcode: en
 status: true
 dependencies:
   theme:
-    - seven
+    - default_admin
 _core:
-  default_config_hash: gv5JXTvQXjlMY6PXrfxzcLMjMg4074WiEQCy7ZSMvK4
-id: seven_local_actions
-theme: seven
+  default_config_hash: kS_bn150yD1JkjLZ3KXzxiu_utZAeHo3lBg8JHFLv60
+id: default_admin_local_actions
+theme: default_admin
 region: content
 weight: -10
 provider: null

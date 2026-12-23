@@ -1,0 +1,72 @@
+#!/usr/bin/env bash
+
+set -euo pipefail
+
+if [[ $# -ne 2 ]]; then
+  echo "Usage: $0 <Drupal 10 project root> <Drupal 11 config directory>" >&2
+  exit 2
+fi
+
+source_root=$(cd "$1" && pwd)
+target_config=$(cd "$2" && pwd)
+drush="$source_root/vendor/bin/drush"
+cd "$source_root"
+
+"$drush" php:eval '
+  if (!str_starts_with(\Drupal::VERSION, "10.")) {
+    throw new \RuntimeException("Run this preparation using the Drupal 10 code and the database being upgraded.");
+  }
+  $storage = \Drupal::service("config.storage");
+  foreach ($storage->readMultiple($storage->listAll("editor.editor.")) as $editor) {
+    if ($editor["editor"] !== "ckeditor" || $editor["format"] === "full_html") {
+      continue;
+    }
+    if ($editor["format"] !== "basic_html" || \Drupal::config("filter.format.basic_html")->get("status")) {
+      throw new \RuntimeException("Migrate the " . $editor["format"] . " editor before uninstalling CKEditor 4.");
+    }
+  }
+'
+
+editor_config=$(mktemp -d)
+trap 'rm -rf -- "$editor_config"' EXIT
+cp "$target_config/editor.editor.full_html.yml" "$target_config/filter.format.full_html.yml" "$editor_config/"
+
+# Older Events databases can retain Upgrade Status after its code was removed.
+if [[ ! -f web/modules/contrib/upgrade_status/upgrade_status.info.yml ]]; then
+  "$drush" php:eval '
+    $factory = \Drupal::configFactory();
+    $extensions = $factory->getEditable("core.extension");
+    if ($extensions->get("module.upgrade_status") !== NULL) {
+      $extensions->clear("module.upgrade_status")->save();
+    }
+    $factory->getEditable("upgrade_status.settings")->delete();
+    \Drupal::keyValue("system.schema")->delete("upgrade_status");
+  '
+  "$drush" cache:rebuild
+fi
+
+"$drush" updatedb -y
+"$drush" pm:install ckeditor5 -y
+"$drush" config:import --partial --source="$editor_config" -y
+"$drush" php:eval '
+  $editor = \Drupal::configFactory()->getEditable("editor.editor.basic_html");
+  if ($editor->get("editor") === "ckeditor") {
+    $editor->delete();
+  }
+'
+"$drush" theme:install claro -y
+"$drush" config:set system.theme admin claro -y
+seven_installed=$("$drush" php:eval 'echo \Drupal::service("theme_handler")->themeExists("seven") ? "yes" : "no";')
+if [[ "$seven_installed" == yes ]]; then
+  "$drush" theme:uninstall seven -y
+fi
+
+legacy_modules=$("$drush" php:eval '
+  $enabled = array_keys(\Drupal::config("core.extension")->get("module"));
+  echo implode(" ", array_intersect(["ckeditor", "color", "tour", "upgrade_status"], $enabled));
+')
+if [[ -n "$legacy_modules" ]]; then
+  read -r -a modules <<< "$legacy_modules"
+  "$drush" pm:uninstall "${modules[@]}" -y
+fi
+"$drush" cache:rebuild

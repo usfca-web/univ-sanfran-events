@@ -41,7 +41,7 @@ dependencies:
     - media_library
     - path
     - scheduler
-    - text
+    - text_with_summary
 id: node.event.bulk_edit
 targetEntityType: node
 bundle: event
